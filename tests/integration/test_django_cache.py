@@ -72,6 +72,7 @@ class DjangoCacheTests(SimpleTestCase):
                 self.assertIsInstance(caches["routes"], FileBasedCache)
                 self.assertEqual(first["metrics"]["routing_network_calls"], 1)
                 self.assertEqual(second["metrics"]["routing_network_calls"], 0)
-                self.assertEqual(second["metrics"]["routing_cache_hits"], 1)
+                self.assertEqual(second["metrics"]["routing_cache_hits"], 0)
+                self.assertTrue(second["metrics"]["itinerary_cache_hit"])
                 self.assertEqual(first["fuel"], second["fuel"])
                 self.assertTrue(list((data / "configured-cache").glob("*.djcache")))

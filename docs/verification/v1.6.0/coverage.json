@@ -1,0 +1,336 @@
+{
+  "status": "passed",
+  "total_stations": 6626,
+  "located_stations": 1686,
+  "unlocated_stations": 4940,
+  "coverage_percent": 25.445216,
+  "invalid_coordinate_ids": [],
+  "priced_states": 48,
+  "states_with_coordinates": 48,
+  "states_without_coordinates": [],
+  "policy": {
+    "minimum_percent": 0.0,
+    "require_every_priced_state": true,
+    "source": "Explicit project submission evidence policy, not a guarantee of nationwide feasibility."
+  },
+  "by_state": [
+    {
+      "state": "AL",
+      "total": 162,
+      "located": 35,
+      "coverage_percent": 21.605
+    },
+    {
+      "state": "AR",
+      "total": 116,
+      "located": 26,
+      "coverage_percent": 22.414
+    },
+    {
+      "state": "AZ",
+      "total": 132,
+      "located": 30,
+      "coverage_percent": 22.727
+    },
+    {
+      "state": "CA",
+      "total": 8,
+      "located": 2,
+      "coverage_percent": 25.0
+    },
+    {
+      "state": "CO",
+      "total": 99,
+      "located": 16,
+      "coverage_percent": 16.162
+    },
+    {
+      "state": "CT",
+      "total": 25,
+      "located": 1,
+      "coverage_percent": 4.0
+    },
+    {
+      "state": "DE",
+      "total": 15,
+      "located": 3,
+      "coverage_percent": 20.0
+    },
+    {
+      "state": "FL",
+      "total": 189,
+      "located": 70,
+      "coverage_percent": 37.037
+    },
+    {
+      "state": "GA",
+      "total": 284,
+      "located": 69,
+      "coverage_percent": 24.296
+    },
+    {
+      "state": "IA",
+      "total": 220,
+      "located": 88,
+      "coverage_percent": 40.0
+    },
+    {
+      "state": "ID",
+      "total": 61,
+      "located": 14,
+      "coverage_percent": 22.951
+    },
+    {
+      "state": "IL",
+      "total": 329,
+      "located": 73,
+      "coverage_percent": 22.188
+    },
+    {
+      "state": "IN",
+      "total": 212,
+      "located": 65,
+      "coverage_percent": 30.66
+    },
+    {
+      "state": "KS",
+      "total": 127,
+      "located": 27,
+      "coverage_percent": 21.26
+    },
+    {
+      "state": "KY",
+      "total": 120,
+      "located": 41,
+      "coverage_percent": 34.167
+    },
+    {
+      "state": "LA",
+      "total": 196,
+      "located": 13,
+      "coverage_percent": 6.633
+    },
+    {
+      "state": "MA",
+      "total": 44,
+      "located": 1,
+      "coverage_percent": 2.273
+    },
+    {
+      "state": "MD",
+      "total": 64,
+      "located": 6,
+      "coverage_percent": 9.375
+    },
+    {
+      "state": "ME",
+      "total": 30,
+      "located": 1,
+      "coverage_percent": 3.333
+    },
+    {
+      "state": "MI",
+      "total": 164,
+      "located": 25,
+      "coverage_percent": 15.244
+    },
+    {
+      "state": "MN",
+      "total": 175,
+      "located": 74,
+      "coverage_percent": 42.286
+    },
+    {
+      "state": "MO",
+      "total": 249,
+      "located": 54,
+      "coverage_percent": 21.687
+    },
+    {
+      "state": "MS",
+      "total": 141,
+      "located": 40,
+      "coverage_percent": 28.369
+    },
+    {
+      "state": "MT",
+      "total": 44,
+      "located": 18,
+      "coverage_percent": 40.909
+    },
+    {
+      "state": "NC",
+      "total": 195,
+      "located": 88,
+      "coverage_percent": 45.128
+    },
+    {
+      "state": "ND",
+      "total": 59,
+      "located": 11,
+      "coverage_percent": 18.644
+    },
+    {
+      "state": "NE",
+      "total": 111,
+      "located": 24,
+      "coverage_percent": 21.622
+    },
+    {
+      "state": "NH",
+      "total": 23,
+      "located": 1,
+      "coverage_percent": 4.348
+    },
+    {
+      "state": "NJ",
+      "total": 112,
+      "located": 8,
+      "coverage_percent": 7.143
+    },
+    {
+      "state": "NM",
+      "total": 107,
+      "located": 21,
+      "coverage_percent": 19.626
+    },
+    {
+      "state": "NV",
+      "total": 71,
+      "located": 14,
+      "coverage_percent": 19.718
+    },
+    {
+      "state": "NY",
+      "total": 113,
+      "located": 14,
+      "coverage_percent": 12.389
+    },
+    {
+      "state": "OH",
+      "total": 262,
+      "located": 71,
+      "coverage_percent": 27.099
+    },
+    {
+      "state": "OK",
+      "total": 182,
+      "located": 52,
+      "coverage_percent": 28.571
+    },
+    {
+      "state": "OR",
+      "total": 29,
+      "located": 10,
+      "coverage_percent": 34.483
+    },
+    {
+      "state": "PA",
+      "total": 217,
+      "located": 64,
+      "coverage_percent": 29.493
+    },
+    {
+      "state": "RI",
+      "total": 2,
+      "located": 1,
+      "coverage_percent": 50.0
+    },
+    {
+      "state": "SC",
+      "total": 181,
+      "located": 61,
+      "coverage_percent": 33.702
+    },
+    {
+      "state": "SD",
+      "total": 62,
+      "located": 8,
+      "coverage_percent": 12.903
+    },
+    {
+      "state": "TN",
+      "total": 162,
+      "located": 54,
+      "coverage_percent": 33.333
+    },
+    {
+      "state": "TX",
+      "total": 776,
+      "located": 152,
+      "coverage_percent": 19.588
+    },
+    {
+      "state": "UT",
+      "total": 93,
+      "located": 27,
+      "coverage_percent": 29.032
+    },
+    {
+      "state": "VA",
+      "total": 198,
+      "located": 50,
+      "coverage_percent": 25.253
+    },
+    {
+      "state": "VT",
+      "total": 16,
+      "located": 1,
+      "coverage_percent": 6.25
+    },
+    {
+      "state": "WA",
+      "total": 52,
+      "located": 10,
+      "coverage_percent": 19.231
+    },
+    {
+      "state": "WI",
+      "total": 295,
+      "located": 131,
+      "coverage_percent": 44.407
+    },
+    {
+      "state": "WV",
+      "total": 38,
+      "located": 7,
+      "coverage_percent": 18.421
+    },
+    {
+      "state": "WY",
+      "total": 64,
+      "located": 14,
+      "coverage_percent": 21.875
+    }
+  ],
+  "coordinate_methods": {
+    "atp_brand_store_city_state": 8,
+    "atp_distinctive_branch_city_state": 1,
+    "atp_operator_address_corroborated": 2,
+    "atp_operator_store_number_city_state": 195,
+    "doe_brand_store_city_state": 64,
+    "epa_brand_store_city_state": 1370,
+    "epa_distinctive_name_city_state": 39,
+    "external_coordinate_csv": 7
+  },
+  "scope": "Coordinates with provenance, not fresh prices, identity re-verification, route feasibility, or global optimality.",
+  "exported_at": "2026-12-15T17:54:48.629241+00:00",
+  "dataset": {
+    "revision": "38a321e9-81bb-4371-8ac1-713c6e8c25fa",
+    "stations": 6626,
+    "located_stations": 1686,
+    "unlocated_stations": 4940,
+    "coverage_percent": 25.45,
+    "source_sha256": "c704371f141ded9c54df6c32d488a0ba2ceb589f88c936c967daa5330e0cd241",
+    "import_report": {
+      "input_rows": 8151,
+      "excluded_non_us_rows": 620,
+      "duplicate_us_rows": 905,
+      "us_stations": 6626,
+      "conflicting_price_stations": 487,
+      "price_policy": "arithmetic_mean_of_source_rows_per_opis_id"
+    }
+  },
+  "coordinates_sha256": "6e2408e8838f64a08a0469ef226bf88cc8177ef1947444d1f8aae876ed35f718",
+  "attribution": "OSM-derived rows: \u00a9 OpenStreetMap contributors, ODbL 1.0. Operator-source rows retain their source URLs."
+}

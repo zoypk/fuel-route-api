@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: FuelRoute API
-  version: 1.5.0
+  version: 1.6.0
   description: >-
     Cost-aware US fuel planning for a 50-US-gallon tank and 10 mpg.
     Requires offline geography and station-coordinate preparation.
@@ -15,7 +15,10 @@ paths:
       summary: Plan a road-verified route with cost-aware fuel purchases
       description: >-
         Uses at most three routing lookups and zero runtime
-        geocoding calls. Cache hits do not call the upstream provider. Browser tile
+        geocoding calls. Successful completed itineraries are cached for up to
+        15 minutes by validated inputs, dataset/fallback revisions, algorithm and provider.
+        Cache hits create fresh saved plans and request IDs without rerunning the planner.
+        Cache hits do not call the upstream provider. Browser tile
         requests and offline data preparation are separate. An unauthenticated
         assessment endpoint; add ingress authentication and throttling for public deployment.
       requestBody:
@@ -382,5 +385,7 @@ components:
           properties:
             routing_network_calls: {type: integer, minimum: 0, maximum: 3}
             routing_cache_hits: {type: integer, minimum: 0, maximum: 3}
+            itinerary_cache_hit: {type: boolean, description: True when the completed computation was reused; no routing-cache lookup or provider call ran for this request}
+            itinerary_cache_age_seconds: {type: number, minimum: 0, description: Age of a reused computation, zero on a miss}
             geocoding_network_calls: {const: 0}
             planning_ms: {type: number, minimum: 0}

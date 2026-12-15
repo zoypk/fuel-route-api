@@ -93,8 +93,13 @@ class ReviewSampleAPITests(TestCase):
         self.assertEqual(first.status_code, 201, first.content)
         self.assertEqual(second.status_code, 201, second.content)
         self.assertEqual(second.json()["metrics"]["routing_network_calls"], 0)
-        self.assertEqual(second.json()["metrics"]["routing_cache_hits"], 2)
+        self.assertEqual(second.json()["metrics"]["routing_cache_hits"], 0)
+        self.assertTrue(second.json()["metrics"]["itinerary_cache_hit"])
         self.assertEqual(first.json()["fuel"], second.json()["fuel"])
+        self.assertNotEqual(first.json()["id"], second.json()["id"])
+        self.assertNotEqual(first.json()["request_id"], second.json()["request_id"])
+        self.assertNotEqual(first.json()["map_url"], second.json()["map_url"])
+        self.assertNotEqual(first.json()["expires_at"], second.json()["expires_at"])
 
     def test_saved_map_and_result_match_the_api(self):
         sample = samples()[2]

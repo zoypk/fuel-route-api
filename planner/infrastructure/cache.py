@@ -6,6 +6,7 @@ FileBasedCache uses pickle: its directory must be private and trusted.
 """
 import hashlib
 import json
+import logging
 from pathlib import Path
 import pickle
 import time
@@ -13,6 +14,8 @@ import zlib
 from collections.abc import Callable
 from filelock import FileLock, Timeout
 from planner.domain.errors import PlanningError
+
+logger = logging.getLogger(__name__)
 
 
 def file_backend(directory: Path):
@@ -42,24 +45,40 @@ class RouteCache:
             return self.backend.get(key)
         except (OSError, EOFError, pickle.UnpicklingError, zlib.error):
             # Recover accidentally truncated/corrupt trusted files, not untrusted data.
-            self.backend.delete(key)
+            try:
+                self.backend.delete(key)
+            except OSError:
+                logger.warning("cache_delete_failed")
             return None
 
     def get_or_create(self, key: str, ttl: float, factory: Callable) -> tuple[dict, bool]:
         cached = self._read(key)
         if cached is not None:
             return cached, True
+        lock = FileLock(str(self.lock_directory / f"{key}.lock"), timeout=self.lock_timeout)
         try:
-            with FileLock(str(self.lock_directory / f"{key}.lock"), timeout=self.lock_timeout):
-                cached = self._read(key)
-                if cached is not None:
-                    return cached, True
-                value = factory()  # Exceptions never enter the cache.
-                self.backend.set(key, value, timeout=ttl)
-                return value, False
+            lock.acquire()
         except Timeout as exc:
             raise PlanningError("provider_busy",
                                 "Another request is using the routing provider. Retry shortly.", 503) from exc
+        except OSError:
+            logger.warning("cache_lock_unavailable")
+            return factory(), False
+        try:
+            cached = self._read(key)
+            if cached is not None:
+                return cached, True
+            value = factory()  # Exceptions never enter the cache.
+            try:
+                self.backend.set(key, value, timeout=ttl)
+            except OSError:
+                logger.warning("cache_write_failed")
+            return value, False
+        finally:
+            try:
+                lock.release()
+            except OSError:
+                logger.warning("cache_lock_release_failed")
 
 
 class RateGate:

@@ -52,6 +52,7 @@ OSRM_BASE_URL = os.environ.get("OSRM_BASE_URL", "https://router.project-osrm.org
 OSRM_MIN_INTERVAL_SECONDS = float(os.environ.get("OSRM_MIN_INTERVAL_SECONDS", "1.05"))
 ROUTE_CACHE_TTL_SECONDS = int(os.environ.get("ROUTE_CACHE_TTL_SECONDS", "86400"))
 PLAN_TTL_SECONDS = int(os.environ.get("PLAN_TTL_SECONDS", "86400"))
+ITINERARY_CACHE_TTL_SECONDS = int(os.environ.get("ITINERARY_CACHE_TTL_SECONDS", "900"))
 BOUNDARY_FILE = Path(os.environ.get("BOUNDARY_FILE", DATA_DIR / "us-states.geojson"))
 TILE_URL = os.environ.get("TILE_URL", "https://tile.openstreetmap.org/{z}/{x}/{y}.png")
 TILE_ATTRIBUTION = os.environ.get("TILE_ATTRIBUTION", "© OpenStreetMap contributors")

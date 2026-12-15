@@ -56,6 +56,23 @@ an optional repair or cost comparison. Identical cached requests can use zero
 routing calls. The fuel calculation minimizes purchases on a fixed itinerary.
 Station selection across road detours is heuristic.
 
+Successful completed itineraries are cached for 15 minutes by validated request,
+station dataset revision, fallback file contents, algorithm version, and routing
+provider. Identical repeats skip spatial projection and fuel optimization as well
+as routing. Each POST still creates fresh request and saved-plan IDs, map links,
+and expiry timestamps. `metrics.itinerary_cache_hit` and cache age describe the
+current computation; cached responses report zero routing calls and zero
+routing-cache lookups. Configure `ITINERARY_CACHE_TTL_SECONDS` to change the TTL,
+or set it to zero to disable this layer. TTL is capped by route-cache and plan TTLs.
+Concurrent identical requests are coalesced across workers on the same host.
+
+The bundled coordinates now match 1,686 of 6,626 CSV-priced stations (25.45%).
+The 195 new matches use unique operator store numbers, city/state corroboration,
+official operator URLs and state-boundary checks. They retain the original CSV
+prices, and have been removed from the separate regional-estimate pool, which
+now contains 5,155 stations. See the reproducible promotion workflow in
+`data/assessment/README.md`; city centroids are not promoted to pump locations.
+
 When a feasible plan leaves a routing lookup available, the planner ranks a
 distinct cheaper plan from the full permitted corridor as well as station-removal
 alternatives. It verifies only the best candidate and keeps the original plan

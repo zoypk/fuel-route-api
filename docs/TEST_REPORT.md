@@ -1,4 +1,51 @@
-# Release 1.5.0 verification
+# Release 1.6.0 verification
+
+The complete fresh real-data release gate passed on 2026-12-15: 1,389 core tests,
+518 subtests, 88 Django integration tests, eight live routes, four live Leaflet
+desktop/mobile checks, Ruff and Django system/migration checks.
+
+## Coverage
+
+CSV-priced station coverage is 1,686/6,626 (25.45%), up by 195 confirmed operator
+locations from 1,491 (22.50%). New matches use unique store number, normalized city,
+state, official operator URL/record and Census state boundary. Existing coordinates
+and original CSV prices are preserved. Those 195 sites were removed from the
+separate EIA-estimated pool, which now has 5,155 stations. The source is the CC0
+AllThePlaces bundle; unlicensed peer coordinate files and city centroids were not
+imported. Offline replay from the pinned prior bundle reproduced the four generated
+data files byte-for-byte. The source CSV SHA-256 remains unchanged.
+
+## Completed-itinerary caching
+
+All eight repeats hit the completed-itinerary cache and made zero provider calls.
+Every POST retained a fresh saved-plan ID, request ID, map link and expiry.
+Regression tests cover input/data/provider/algorithm invalidation, exact decimal
+keys, fallback content replacement, TTL reduction/expiry, concurrent coalescing,
+cache I/O failure without duplicate computation, result isolation and uncached errors.
+The key and lazy estimate parser share one immutable fallback snapshot.
+
+| Route | Purchases | Cold HTTP | Repeat HTTP | Repeat computation | Routing calls cold/repeat |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Los Angeles, CA → Oklahoma City, OK | $269.60 | 4.12 s | 49.8 ms | 20.6 ms | 3/0 |
+| New York, NY → Chicago, IL | $96.40 | 4.31 s | 50.0 ms | 21.4 ms | 3/0 |
+| Seattle, WA → Denver, CO | $279.10 | 6.87 s | 55.8 ms | 23.6 ms | 3/0 |
+| Miami, FL → Atlanta, GA | $54.75 | 3.87 s | 28.9 ms | 11.8 ms | 3/0 |
+| Dallas, TX → Minneapolis, MN | $131.66 | 3.42 s | 45.5 ms | 18.4 ms | 3/0 |
+| Boston, MA → Richmond, VA | $16.39 | 7.28 s | 51.9 ms | 22.9 ms | 3/0 |
+| Los Angeles, CA → San Diego, CA | $0.00 | 1.11 s | 15.7 ms | 6.7 ms | 1/0 |
+| Los Angeles, CA → Portland, OR | $273.73 | 4.86 s | 47.2 ms | 20.1 ms | 3/0 |
+
+These are single-run HTTP and service timings on the release-test host. Provider
+and network variance affect cold requests. Cached-computation timings include
+local data revision checks, cache read, copy and fresh metrics, but exclude the
+HTTP renderer and saved-plan persistence. They do not establish a peer ranking.
+
+[Current acceptance, cache metrics and route payloads](verification/v1.6.0/acceptance.json)
+· [Coverage details](verification/v1.6.0/coverage.json)
+
+---
+
+# Previous release evidence (1.5.0)
 
 The complete release gate passed on 2026-12-15 using fresh real-data preparation,
 public OSRM, and live map tiles. Ruff, compilation, Django system/migration checks,
