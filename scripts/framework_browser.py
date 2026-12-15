@@ -41,6 +41,9 @@ def run(base, output, executable=None):
         page.wait_for_function("document.getElementById('spend')?.textContent === '$140.00'")
         result = json.loads(page.locator("#plan-data").text_content())
         assert page.locator("#consumption-cost").inner_text() == "$315.00"
+        assert page.locator("#comparison-title").inner_text() == "Savings: $20.00"
+        assert "$160.00" in page.locator("#comparison-summary").inner_text()
+        assert "Arrival range" in page.locator(".stop-range").first.inner_text()
         assert page.locator("#stop-rows tr").count() == 2
         assert "SYNTHETIC" in page.locator("#demo-banner").inner_text()
         assert result["demonstration"]["mode"] == "synthetic"

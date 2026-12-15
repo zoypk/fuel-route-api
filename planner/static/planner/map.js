@@ -13,6 +13,14 @@
   text("consumed", `${Number(plan.fuel.consumed_gallons).toFixed(1)} gal`);
   text("cost-explainer", "Trip purchases exclude prepaid starting fuel. Consumption cost includes starting fuel only when its price is supplied.");
   const estimated = plan.fuel.includes_estimated_prices;
+  const comparison = plan.purchase_comparison;
+  if (comparison && Number(plan.fuel.purchased_gallons) > 0) {
+    document.getElementById("purchase-comparison").hidden = false;
+    const savings = Number(comparison.savings_usd);
+    const heading = comparison.includes_estimated_prices ? "Estimated savings" : "Savings";
+    text("comparison-title", savings > 0 ? `${heading}: $${comparison.savings_usd}` : "Purchase comparison");
+    text("comparison-summary", `$${comparison.optimized_money_spent_usd} optimized purchases versus $${comparison.baseline_money_spent_usd} for the fill-at-each-stop baseline.${savings <= 0 ? " No saving after receipt rounding." : ""}`);
+  }
   if (estimated) {
     text("spending-label", "Estimated purchases");
     text("consumption-label", "Estimated consumption cost");
@@ -51,6 +59,10 @@
     const address = document.createElement("small");
     address.textContent = [stop.address, [stop.city, stop.state].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
     first.appendChild(address); row.appendChild(first);
+    const range = document.createElement("small");
+    range.className = "stop-range";
+    range.textContent = `Arrival range ${(Number(stop.arrival_fuel_gallons) * plan.vehicle.mpg).toFixed(1)} mi · Departure range ${(Number(stop.departure_fuel_gallons) * plan.vehicle.mpg).toFixed(1)} mi`;
+    first.appendChild(range);
     const price = `$${Number(stop.price_usd_per_gallon).toFixed(3)}`;
     const values = [Number(stop.route_mile).toFixed(1), stop.price_estimated ? `${price} est.` : price,
       Number(stop.gallons_to_buy).toFixed(2), `$${stop.cost_usd}`];
