@@ -1,4 +1,45 @@
-# Submission verification
+# Release 1.5.0 verification
+
+The complete release gate passed on 2026-12-15 using fresh real-data preparation,
+public OSRM, and live map tiles. Ruff, compilation, Django system/migration checks,
+1,384 core tests, 518 subtests, and 72 Django integration tests passed.
+The real Django form-to-map browser test verified the new savings display and
+arrival/departure range. Four real-route browser checks passed at desktop and
+390-pixel widths with visible route overlays, loaded tiles, and no JavaScript errors.
+
+The wider-corridor regression verifies a previously missed cheaper station with
+the third and final routing call. The synthetic case falls from $90.00 to $31.60.
+Alternative failures preserve the road-verified incumbent. A repair cannot also
+start an optional cost comparison. The baseline comparison uses the same road
+itinerary, initial fuel, and ending fuel and makes no routing calls. It is nullable
+on comparison failure, and estimated-price baselines are explicitly marked.
+
+## Current live matrix
+
+| Route | Stops | Purchases | Baseline saving | Cold | Repeat | Calls cold/repeat |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Los Angeles, CA → Oklahoma City, OK | 7 | $269.60 | $17.73 | 6.75 s | 99 ms | 3/0 |
+| New York, NY → Chicago, IL | 2 | $96.40 | $3.98 | 2.69 s | 125 ms | 3/0 |
+| Seattle, WA → Denver, CO | 7 | $279.91 | $3.05 | 4.64 s | 132 ms | 3/0 |
+| Miami, FL → Atlanta, GA | 3 | $54.75 | $0.19 | 2.83 s | 62 ms | 3/0 |
+| Dallas, TX → Minneapolis, MN | 3 | $131.66 | $1.78 | 4.25 s | 104 ms | 3/0 |
+| Boston, MA → Richmond, VA | 1 | $16.39 | $0.00 | 5.13 s | 150 ms | 3/0 |
+| Los Angeles, CA → San Diego, CA | 0 | $0.00 | $0.00 | 2.53 s | 17 ms | 1/0 |
+| Los Angeles, CA → Portland, OR | 3 | $273.73 | $48.60 (estimated) | 3.71 s | 330 ms | 3/0 |
+
+Baseline saving compares purchase schedules on each returned itinerary against
+filling at each visited station, capped at fuel needed to finish. It is not a
+comparison against the previous release, other road routes, or peer software.
+These single-run timings depend on provider, host, and network conditions.
+CSV coverage remains 1,491 of 6,626 priced stations; the 5,350 additional mapped
+locations use labeled regional estimates. The original CSV and coordinate files
+are unchanged.
+
+[Current verification and route responses](verification/v1.5.0/acceptance.json)
+
+---
+
+# Previous release evidence (1.4.2)
 
 **Release gate passed on 2026-12-15.** The run used the bundled station files, a fresh Django data directory, the public OSRM service, and live Leaflet tiles.
 

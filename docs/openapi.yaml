@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: FuelRoute API
-  version: 1.4.0rc1
+  version: 1.5.0
   description: >-
     Cost-aware US fuel planning for a 50-US-gallon tank and 10 mpg.
     Requires offline geography and station-coordinate preparation.
@@ -14,7 +14,7 @@ paths:
       operationId: createRoute
       summary: Plan a road-verified route with cost-aware fuel purchases
       description: >-
-        Uses at most three routing lookups, typically one or two, and zero runtime
+        Uses at most three routing lookups and zero runtime
         geocoding calls. Cache hits do not call the upstream provider. Browser tile
         requests and offline data preparation are separate. An unauthenticated
         assessment endpoint; add ingress authentication and throttling for public deployment.
@@ -211,13 +211,13 @@ components:
             - {$ref: '#/components/schemas/DecimalValue'}
             - {type: 'null'}
         corridor_miles:
-          description: Initial approximate search radius; expanded locally on infeasibility up to max_corridor_miles
+          description: Initial approximate search radius; can expand for feasibility or an optional verified cheaper alternative up to max_corridor_miles
           default: 3
           oneOf:
             - {type: number, minimum: 0.1, maximum: 10}
             - {$ref: '#/components/schemas/DecimalValue'}
         max_corridor_miles:
-          description: Hard cap for local corridor expansion; must be >= corridor_miles and <= 10. Set both to the same value to disable expansion.
+          description: Hard cap for feasibility and optional cost search; must be >= corridor_miles and <= 10. Set both to the same value to disable expansion.
           default: 10
           oneOf:
             - {type: number, minimum: 0.1, maximum: 10}
@@ -336,6 +336,23 @@ components:
               oneOf:
                 - {$ref: '#/components/schemas/Money'}
                 - {type: 'null'}
+        purchase_comparison:
+          type: [object, 'null']
+          description: No additional routing calls. Null if optional comparison is unavailable; the verified route is retained. Baseline tops up at each visited station, capped at fuel needed to finish with the same final inventory. Compares schedules on the same road itinerary, not alternative routes.
+          required: [baseline, definition, same_road_itinerary, same_initial_and_final_fuel, baseline_money_spent_usd, optimized_money_spent_usd, savings_usd, includes_estimated_prices, scope]
+          properties:
+            baseline: {const: fill_at_each_visited_station}
+            definition: {type: string}
+            same_road_itinerary: {const: true}
+            same_initial_and_final_fuel: {const: true}
+            baseline_money_spent_usd: {$ref: '#/components/schemas/Money'}
+            optimized_money_spent_usd: {$ref: '#/components/schemas/Money'}
+            savings_usd:
+              type: string
+              pattern: '^-?[0-9]+\.[0-9]{2}$'
+              description: Baseline minus optimized individually rounded purchases. Receipt rounding can produce a small negative difference; it is not displayed as a saving.
+            includes_estimated_prices: {type: boolean, description: True if either schedule purchases estimated-price fuel}
+            scope: {type: string}
         optimization:
           type: object
           description: Fixed-itinerary exactness scope, heuristic station selection and bounded verification metadata

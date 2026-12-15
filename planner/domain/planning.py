@@ -54,21 +54,23 @@ def billed_cost(plan: FuelPlan) -> Decimal:
 
 
 def _alternative_selection(itinerary: Itinerary, initial: Decimal,
-                           max_waypoints: int) -> list[Offer] | None:
-    """Try deleting one selected station locally; route at most one replacement.
+                           max_waypoints: int, candidates: list[Offer]) -> list[Offer] | None:
+    """Rank the full permitted corridor and single-stop removals locally.
 
     A projected estimate is a ranking heuristic, NOT a bound on road costs.
     Never replace a verified result until the replacement itself is verified.
     Work is bounded by the waypoint limit; no additional HTTP calls here.
     """
-    if itinerary.route.miles <= itinerary.base.miles + Decimal("0.01"):
-        return None
-    selected_ids = {o.station.id for o in itinerary.actual_offers}
+    selected_ids = tuple(o.station.id for o in itinerary.actual_offers)
     incumbent_cost = billed_cost(itinerary.fuel)
     best_key = None
     best = None
-    for excluded in sorted(selected_ids):
-        remaining = [o for o in itinerary.candidates if o.station.id != excluded]
+    # A feasible narrow corridor can miss cheaper stations farther from the road.
+    exclusions = [None]
+    if itinerary.route.miles > itinerary.base.miles + Decimal("0.01"):
+        exclusions.extend(sorted(set(selected_ids)))
+    for excluded in exclusions:
+        remaining = [o for o in candidates if o.station.id != excluded]
         try:
             projected = optimize_fuel(itinerary.base.miles, remaining, initial)
         except PlanningError as exc:
@@ -77,6 +79,8 @@ def _alternative_selection(itinerary: Itinerary, initial: Decimal,
             continue
         replacement = [p.offer for p in projected.purchases]
         if not replacement or len(replacement) + 2 > max_waypoints:
+            continue
+        if tuple(o.station.id for o in replacement) == selected_ids:
             continue
         # A cent is the smallest observable saving in the response.
         if billed_cost(projected) >= incumbent_cost:
@@ -90,8 +94,9 @@ def _alternative_selection(itinerary: Itinerary, initial: Decimal,
 
 def _compare_one_alternative(itinerary: Itinerary, start: Point, finish: Point,
                              initial: Decimal, router: Router,
-                             max_waypoints: int) -> Itinerary:
-    selected = _alternative_selection(itinerary, initial, max_waypoints)
+                             max_waypoints: int, candidates: list[Offer],
+                             corridor_miles: float) -> Itinerary:
+    selected = _alternative_selection(itinerary, initial, max_waypoints, candidates)
     if selected is None:
         return itinerary
     attempted = replace(itinerary, verification_attempts=2, cost_comparison_attempted=True)
@@ -106,6 +111,9 @@ def _compare_one_alternative(itinerary: Itinerary, start: Point, finish: Point,
     if (new_cost, fuel.exact_cost, route.distance_meters) < (
             old_cost, itinerary.fuel.exact_cost, itinerary.route.distance_meters):
         return replace(attempted, route=route, fuel=fuel, actual_offers=actual,
+                       candidates=candidates, effective_corridor_miles=corridor_miles,
+                       corridor_expanded=(itinerary.corridor_expanded or
+                                          corridor_miles > itinerary.effective_corridor_miles),
                        cost_comparison_accepted=True,
                        cost_comparison_savings=old_cost-new_cost)
     return attempted
@@ -240,6 +248,6 @@ def plan_itinerary(start: Point, finish: Point, initial_gallons: Decimal,
         # A repair has already consumed call three; never compare after a repair.
         if attempt == 0:
             return _compare_one_alternative(result, start, finish, initial_gallons,
-                                            router, max_waypoints)
+                                            router, max_waypoints, broad, limit)
         return result
     raise AssertionError("Unreachable: the bounded verification loop must return or raise")

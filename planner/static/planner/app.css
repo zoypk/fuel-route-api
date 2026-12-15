@@ -23,3 +23,5 @@
   .stop-panel tbody td:first-child{grid-column:1/-1}
   .mobile-stop-label{display:block;font-size:10px;color:var(--muted-foreground)}
 }
+
+.comparison-card{padding:18px 22px;margin:0 0 24px;background:#edf4ef;border-color:#cddfcf}.comparison-card h2{font-size:19px;color:#245c3a}.comparison-card p{margin:8px 0 0;overflow-wrap:anywhere}.stop-range{white-space:normal}

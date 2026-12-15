@@ -56,6 +56,19 @@ an optional repair or cost comparison. Identical cached requests can use zero
 routing calls. The fuel calculation minimizes purchases on a fixed itinerary.
 Station selection across road detours is heuristic.
 
+When a feasible plan leaves a routing lookup available, the planner ranks a
+distinct cheaper plan from the full permitted corridor as well as station-removal
+alternatives. It verifies only the best candidate and keeps the original plan
+if the alternative is infeasible, times out, or costs more. Repairs and cost
+comparisons share the three-call limit.
+
+`purchase_comparison` also compares the purchase schedule with topping up at
+every visited station, capped at fuel needed to finish. Both schedules use the
+same verified road itinerary and the same starting and ending fuel. The map
+shows this saving and the arrival/departure range at each fuel stop. Estimates
+are labeled even when only the baseline buys estimated-price fuel. The comparison
+adds no network calls and is not a claim of savings over every possible road route.
+
 ## Data and verification
 
 The included station records carry coordinate provenance. The verification report

@@ -1,0 +1,532 @@
+{
+  "release": "1.5.0",
+  "status": "passed",
+  "submission_ready": true,
+  "checked_at_utc": "2026-12-15T17:27:54.960449+00:00",
+  "scope": "Fresh real-data Django runtime, public OSRM, live map tiles; observed single-run timings, not a controlled peer or previous-release speed comparison.",
+  "steps": [
+    {
+      "name": "lint",
+      "status": "passed",
+      "elapsed_seconds": 0.038
+    },
+    {
+      "name": "framework",
+      "status": "passed",
+      "elapsed_seconds": 8.196
+    },
+    {
+      "name": "framework-browser",
+      "status": "passed",
+      "elapsed_seconds": 4.99
+    },
+    {
+      "name": "real-data",
+      "status": "passed",
+      "elapsed_seconds": 85.471
+    },
+    {
+      "name": "real-startup",
+      "status": "passed"
+    },
+    {
+      "name": "live-west",
+      "status": "passed",
+      "elapsed_seconds": 7.011
+    },
+    {
+      "name": "live-midwest",
+      "status": "passed",
+      "elapsed_seconds": 2.969
+    },
+    {
+      "name": "live-north",
+      "status": "passed",
+      "elapsed_seconds": 4.935
+    },
+    {
+      "name": "live-southeast",
+      "status": "passed",
+      "elapsed_seconds": 3.022
+    },
+    {
+      "name": "live-central",
+      "status": "passed",
+      "elapsed_seconds": 4.501
+    },
+    {
+      "name": "live-east",
+      "status": "passed",
+      "elapsed_seconds": 5.443
+    },
+    {
+      "name": "live-zero",
+      "status": "passed",
+      "elapsed_seconds": 2.684
+    },
+    {
+      "name": "live-fallback",
+      "status": "passed",
+      "elapsed_seconds": 4.229
+    },
+    {
+      "name": "live-browser",
+      "status": "passed",
+      "elapsed_seconds": 1.171
+    },
+    {
+      "name": "live-browser-midwest",
+      "status": "passed",
+      "elapsed_seconds": 1.108
+    },
+    {
+      "name": "live-browser-zero",
+      "status": "passed",
+      "elapsed_seconds": 1.026
+    },
+    {
+      "name": "live-browser-fallback",
+      "status": "passed",
+      "elapsed_seconds": 1.052
+    }
+  ],
+  "core_tests": 1384,
+  "subtests": 518,
+  "django_integration_tests": 72,
+  "cases": [
+    {
+      "case": "west",
+      "request": {
+        "start": "Los Angeles, CA",
+        "finish": "Oklahoma City, OK",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "cold_http_ms": 6751.221,
+      "repeat_http_ms": 98.6,
+      "cold_routing_calls": 3,
+      "repeat_routing_calls": 0,
+      "fuel_stops": 7,
+      "purchases_usd": "269.60",
+      "includes_estimated_prices": false,
+      "purchase_comparison": {
+        "baseline": "fill_at_each_visited_station",
+        "definition": "Top up at every visited station, capped at fuel needed to finish with the same arrival fuel.",
+        "same_road_itinerary": true,
+        "same_initial_and_final_fuel": true,
+        "baseline_money_spent_usd": "287.33",
+        "optimized_money_spent_usd": "269.60",
+        "savings_usd": "17.73",
+        "includes_estimated_prices": false,
+        "scope": "Purchase schedule on this itinerary only; excludes alternative roads, time and wear costs. Totals sum per-purchase cent rounding."
+      },
+      "optimization": {
+        "purchase_algorithm": "next-strictly-cheaper-station greedy",
+        "purchase_optimality": "exact for the returned ordered itinerary before per-purchase cent rounding",
+        "station_selection": "base-route corridor projection with road verification; heuristic for access detours",
+        "candidate_stations": 24,
+        "corridor_miles": 3.0,
+        "verification_attempts": 2,
+        "conservative_repair_used": false,
+        "repair_used": false,
+        "repair_reason": null,
+        "max_corridor_miles": 10.0,
+        "effective_corridor_miles": 3.0,
+        "corridor_expanded": false,
+        "cost_comparison_attempted": true,
+        "cost_comparison_accepted": false,
+        "cost_comparison_error": null,
+        "cost_comparison_savings_usd": "0.00"
+      }
+    },
+    {
+      "case": "midwest",
+      "request": {
+        "start": "New York, NY",
+        "finish": "Chicago, IL",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "cold_http_ms": 2690.449,
+      "repeat_http_ms": 124.912,
+      "cold_routing_calls": 3,
+      "repeat_routing_calls": 0,
+      "fuel_stops": 2,
+      "purchases_usd": "96.40",
+      "includes_estimated_prices": false,
+      "purchase_comparison": {
+        "baseline": "fill_at_each_visited_station",
+        "definition": "Top up at every visited station, capped at fuel needed to finish with the same arrival fuel.",
+        "same_road_itinerary": true,
+        "same_initial_and_final_fuel": true,
+        "baseline_money_spent_usd": "100.38",
+        "optimized_money_spent_usd": "96.40",
+        "savings_usd": "3.98",
+        "includes_estimated_prices": false,
+        "scope": "Purchase schedule on this itinerary only; excludes alternative roads, time and wear costs. Totals sum per-purchase cent rounding."
+      },
+      "optimization": {
+        "purchase_algorithm": "next-strictly-cheaper-station greedy",
+        "purchase_optimality": "exact for the returned ordered itinerary before per-purchase cent rounding",
+        "station_selection": "base-route corridor projection with road verification; heuristic for access detours",
+        "candidate_stations": 22,
+        "corridor_miles": 3.0,
+        "verification_attempts": 2,
+        "conservative_repair_used": false,
+        "repair_used": false,
+        "repair_reason": null,
+        "max_corridor_miles": 10.0,
+        "effective_corridor_miles": 3.0,
+        "corridor_expanded": false,
+        "cost_comparison_attempted": true,
+        "cost_comparison_accepted": false,
+        "cost_comparison_error": null,
+        "cost_comparison_savings_usd": "0.00"
+      }
+    },
+    {
+      "case": "north",
+      "request": {
+        "start": "Seattle, WA",
+        "finish": "Denver, CO",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "cold_http_ms": 4639.309,
+      "repeat_http_ms": 131.755,
+      "cold_routing_calls": 3,
+      "repeat_routing_calls": 0,
+      "fuel_stops": 7,
+      "purchases_usd": "279.91",
+      "includes_estimated_prices": false,
+      "purchase_comparison": {
+        "baseline": "fill_at_each_visited_station",
+        "definition": "Top up at every visited station, capped at fuel needed to finish with the same arrival fuel.",
+        "same_road_itinerary": true,
+        "same_initial_and_final_fuel": true,
+        "baseline_money_spent_usd": "282.96",
+        "optimized_money_spent_usd": "279.91",
+        "savings_usd": "3.05",
+        "includes_estimated_prices": false,
+        "scope": "Purchase schedule on this itinerary only; excludes alternative roads, time and wear costs. Totals sum per-purchase cent rounding."
+      },
+      "optimization": {
+        "purchase_algorithm": "next-strictly-cheaper-station greedy",
+        "purchase_optimality": "exact for the returned ordered itinerary before per-purchase cent rounding",
+        "station_selection": "base-route corridor projection with road verification; heuristic for access detours",
+        "candidate_stations": 19,
+        "corridor_miles": 3.0,
+        "verification_attempts": 2,
+        "conservative_repair_used": false,
+        "repair_used": false,
+        "repair_reason": null,
+        "max_corridor_miles": 10.0,
+        "effective_corridor_miles": 3.0,
+        "corridor_expanded": false,
+        "cost_comparison_attempted": true,
+        "cost_comparison_accepted": false,
+        "cost_comparison_error": null,
+        "cost_comparison_savings_usd": "0.00"
+      }
+    },
+    {
+      "case": "southeast",
+      "request": {
+        "start": "Miami, FL",
+        "finish": "Atlanta, GA",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "cold_http_ms": 2831.104,
+      "repeat_http_ms": 62.451,
+      "cold_routing_calls": 3,
+      "repeat_routing_calls": 0,
+      "fuel_stops": 3,
+      "purchases_usd": "54.75",
+      "includes_estimated_prices": false,
+      "purchase_comparison": {
+        "baseline": "fill_at_each_visited_station",
+        "definition": "Top up at every visited station, capped at fuel needed to finish with the same arrival fuel.",
+        "same_road_itinerary": true,
+        "same_initial_and_final_fuel": true,
+        "baseline_money_spent_usd": "54.94",
+        "optimized_money_spent_usd": "54.75",
+        "savings_usd": "0.19",
+        "includes_estimated_prices": false,
+        "scope": "Purchase schedule on this itinerary only; excludes alternative roads, time and wear costs. Totals sum per-purchase cent rounding."
+      },
+      "optimization": {
+        "purchase_algorithm": "next-strictly-cheaper-station greedy",
+        "purchase_optimality": "exact for the returned ordered itinerary before per-purchase cent rounding",
+        "station_selection": "base-route corridor projection with road verification; heuristic for access detours",
+        "candidate_stations": 24,
+        "corridor_miles": 3.0,
+        "verification_attempts": 2,
+        "conservative_repair_used": false,
+        "repair_used": false,
+        "repair_reason": null,
+        "max_corridor_miles": 10.0,
+        "effective_corridor_miles": 3.0,
+        "corridor_expanded": false,
+        "cost_comparison_attempted": true,
+        "cost_comparison_accepted": false,
+        "cost_comparison_error": null,
+        "cost_comparison_savings_usd": "0.00"
+      }
+    },
+    {
+      "case": "central",
+      "request": {
+        "start": "Dallas, TX",
+        "finish": "Minneapolis, MN",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "cold_http_ms": 4249.793,
+      "repeat_http_ms": 104.336,
+      "cold_routing_calls": 3,
+      "repeat_routing_calls": 0,
+      "fuel_stops": 3,
+      "purchases_usd": "131.66",
+      "includes_estimated_prices": false,
+      "purchase_comparison": {
+        "baseline": "fill_at_each_visited_station",
+        "definition": "Top up at every visited station, capped at fuel needed to finish with the same arrival fuel.",
+        "same_road_itinerary": true,
+        "same_initial_and_final_fuel": true,
+        "baseline_money_spent_usd": "133.44",
+        "optimized_money_spent_usd": "131.66",
+        "savings_usd": "1.78",
+        "includes_estimated_prices": false,
+        "scope": "Purchase schedule on this itinerary only; excludes alternative roads, time and wear costs. Totals sum per-purchase cent rounding."
+      },
+      "optimization": {
+        "purchase_algorithm": "next-strictly-cheaper-station greedy",
+        "purchase_optimality": "exact for the returned ordered itinerary before per-purchase cent rounding",
+        "station_selection": "base-route corridor projection with road verification; heuristic for access detours",
+        "candidate_stations": 36,
+        "corridor_miles": 3.0,
+        "verification_attempts": 2,
+        "conservative_repair_used": false,
+        "repair_used": false,
+        "repair_reason": null,
+        "max_corridor_miles": 10.0,
+        "effective_corridor_miles": 3.0,
+        "corridor_expanded": false,
+        "cost_comparison_attempted": true,
+        "cost_comparison_accepted": false,
+        "cost_comparison_error": null,
+        "cost_comparison_savings_usd": "0.00"
+      }
+    },
+    {
+      "case": "east",
+      "request": {
+        "start": "Boston, MA",
+        "finish": "Richmond, VA",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "cold_http_ms": 5131.833,
+      "repeat_http_ms": 149.592,
+      "cold_routing_calls": 3,
+      "repeat_routing_calls": 0,
+      "fuel_stops": 1,
+      "purchases_usd": "16.39",
+      "includes_estimated_prices": false,
+      "purchase_comparison": {
+        "baseline": "fill_at_each_visited_station",
+        "definition": "Top up at every visited station, capped at fuel needed to finish with the same arrival fuel.",
+        "same_road_itinerary": true,
+        "same_initial_and_final_fuel": true,
+        "baseline_money_spent_usd": "16.39",
+        "optimized_money_spent_usd": "16.39",
+        "savings_usd": "0.00",
+        "includes_estimated_prices": false,
+        "scope": "Purchase schedule on this itinerary only; excludes alternative roads, time and wear costs. Totals sum per-purchase cent rounding."
+      },
+      "optimization": {
+        "purchase_algorithm": "next-strictly-cheaper-station greedy",
+        "purchase_optimality": "exact for the returned ordered itinerary before per-purchase cent rounding",
+        "station_selection": "base-route corridor projection with road verification; heuristic for access detours",
+        "candidate_stations": 11,
+        "corridor_miles": 3.0,
+        "verification_attempts": 2,
+        "conservative_repair_used": false,
+        "repair_used": false,
+        "repair_reason": null,
+        "max_corridor_miles": 10.0,
+        "effective_corridor_miles": 10.0,
+        "corridor_expanded": true,
+        "cost_comparison_attempted": true,
+        "cost_comparison_accepted": true,
+        "cost_comparison_error": null,
+        "cost_comparison_savings_usd": "0.48"
+      }
+    },
+    {
+      "case": "zero",
+      "request": {
+        "start": "Los Angeles, CA",
+        "finish": "San Diego, CA",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "cold_http_ms": 2527.227,
+      "repeat_http_ms": 17.234,
+      "cold_routing_calls": 1,
+      "repeat_routing_calls": 0,
+      "fuel_stops": 0,
+      "purchases_usd": "0.00",
+      "includes_estimated_prices": false,
+      "purchase_comparison": {
+        "baseline": "fill_at_each_visited_station",
+        "definition": "Top up at every visited station, capped at fuel needed to finish with the same arrival fuel.",
+        "same_road_itinerary": true,
+        "same_initial_and_final_fuel": true,
+        "baseline_money_spent_usd": "0.00",
+        "optimized_money_spent_usd": "0.00",
+        "savings_usd": "0.00",
+        "includes_estimated_prices": false,
+        "scope": "Purchase schedule on this itinerary only; excludes alternative roads, time and wear costs. Totals sum per-purchase cent rounding."
+      },
+      "optimization": {
+        "purchase_algorithm": "next-strictly-cheaper-station greedy",
+        "purchase_optimality": "exact for the returned ordered itinerary before per-purchase cent rounding",
+        "station_selection": "base-route corridor projection with road verification; heuristic for access detours",
+        "candidate_stations": 0,
+        "corridor_miles": 3.0,
+        "verification_attempts": 0,
+        "conservative_repair_used": false,
+        "repair_used": false,
+        "repair_reason": null,
+        "max_corridor_miles": 10.0,
+        "effective_corridor_miles": 3.0,
+        "corridor_expanded": false,
+        "cost_comparison_attempted": false,
+        "cost_comparison_accepted": false,
+        "cost_comparison_error": null,
+        "cost_comparison_savings_usd": "0.00"
+      }
+    },
+    {
+      "case": "fallback",
+      "request": {
+        "start": "Los Angeles, CA",
+        "finish": "Portland, OR",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "cold_http_ms": 3709.083,
+      "repeat_http_ms": 329.7,
+      "cold_routing_calls": 3,
+      "repeat_routing_calls": 0,
+      "fuel_stops": 3,
+      "purchases_usd": "273.73",
+      "includes_estimated_prices": true,
+      "purchase_comparison": {
+        "baseline": "fill_at_each_visited_station",
+        "definition": "Top up at every visited station, capped at fuel needed to finish with the same arrival fuel.",
+        "same_road_itinerary": true,
+        "same_initial_and_final_fuel": true,
+        "baseline_money_spent_usd": "322.33",
+        "optimized_money_spent_usd": "273.73",
+        "savings_usd": "48.60",
+        "includes_estimated_prices": true,
+        "scope": "Purchase schedule on this itinerary only; excludes alternative roads, time and wear costs. Totals sum per-purchase cent rounding."
+      },
+      "optimization": {
+        "purchase_algorithm": "next-strictly-cheaper-station greedy",
+        "purchase_optimality": "exact for the returned ordered itinerary before per-purchase cent rounding",
+        "station_selection": "base-route corridor projection with road verification; heuristic for access detours",
+        "candidate_stations": 270,
+        "corridor_miles": 3.0,
+        "verification_attempts": 2,
+        "conservative_repair_used": false,
+        "repair_used": false,
+        "repair_reason": null,
+        "max_corridor_miles": 10.0,
+        "effective_corridor_miles": 10.0,
+        "corridor_expanded": true,
+        "cost_comparison_attempted": true,
+        "cost_comparison_accepted": true,
+        "cost_comparison_error": null,
+        "cost_comparison_savings_usd": "1.47"
+      }
+    }
+  ],
+  "live_browser_checks": [
+    {
+      "case": "live-browser",
+      "status": "passed",
+      "checked_at": "2026-12-15T17:30:09.142876+00:00",
+      "synthetic": false,
+      "live_tiles_verified": true,
+      "loaded_tiles": 7,
+      "route_overlay_verified": true,
+      "django_html_verified": true,
+      "estimated_price_labels_verified": false,
+      "scope": "Rendered saved real-data response and loaded tiles; not global optimality or pump-access safety.",
+      "javascript_errors": []
+    },
+    {
+      "case": "live-browser-midwest",
+      "status": "passed",
+      "checked_at": "2026-12-15T17:30:10.310922+00:00",
+      "synthetic": false,
+      "live_tiles_verified": true,
+      "loaded_tiles": 6,
+      "route_overlay_verified": true,
+      "django_html_verified": true,
+      "estimated_price_labels_verified": false,
+      "scope": "Rendered saved real-data response and loaded tiles; not global optimality or pump-access safety.",
+      "javascript_errors": []
+    },
+    {
+      "case": "live-browser-zero",
+      "status": "passed",
+      "checked_at": "2026-12-15T17:30:11.419913+00:00",
+      "synthetic": false,
+      "live_tiles_verified": true,
+      "loaded_tiles": 13,
+      "route_overlay_verified": true,
+      "django_html_verified": true,
+      "estimated_price_labels_verified": false,
+      "scope": "Rendered saved real-data response and loaded tiles; not global optimality or pump-access safety.",
+      "javascript_errors": []
+    },
+    {
+      "case": "live-browser-fallback",
+      "status": "passed",
+      "checked_at": "2026-12-15T17:30:12.447881+00:00",
+      "synthetic": false,
+      "live_tiles_verified": true,
+      "loaded_tiles": 10,
+      "route_overlay_verified": true,
+      "django_html_verified": true,
+      "estimated_price_labels_verified": true,
+      "scope": "Rendered saved real-data response and loaded tiles; not global optimality or pump-access safety.",
+      "javascript_errors": []
+    }
+  ],
+  "framework_browser": {
+    "status": "passed",
+    "django_template_engine_executed": true,
+    "drf_http_executed": true,
+    "data_mode": "synthetic-demo",
+    "live_routing_verified": false,
+    "flow": "Django form \u2192 real DRF POST \u2192 saved Django map \u2192 production JS/CSS",
+    "checks": [
+      "form rendered",
+      "readiness visible",
+      "form submission",
+      "saved map navigation",
+      "exact costs",
+      "two stops",
+      "mobile overflow",
+      "no JavaScript errors"
+    ],
+    "javascript_errors": []
+  },
+  "review": "Sol reviewed changed planning and comparison paths; optional comparison cannot invalidate a verified result."
+}

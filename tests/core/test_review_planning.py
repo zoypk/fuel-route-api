@@ -84,12 +84,33 @@ class ReviewPlanningTests(unittest.TestCase):
         result, _ = self.plan(candidates, [road(800), road(410, 410)], max_corridor_miles=10)
         self.assertEqual(result.effective_corridor_miles, 10)
 
-    def test_no_expansion_when_initial_corridor_suffices(self):
+    def test_cheaper_wider_corridor_is_verified_even_without_initial_detour(self):
         candidates = [offer(400, 3), replace(offer(450, 1), offset_miles=8)]
-        result, _ = self.plan(candidates, [road(800), road(400, 400)], max_corridor_miles=10)
-        self.assertFalse(result.corridor_expanded)
-        self.assertEqual(len(result.candidates), 1)
-        self.assertEqual(result.fuel.exact_cost, 90)
+        result, router = self.plan(candidates, [road(800), road(400, 400), road(458, 358)],
+                                   max_corridor_miles=10)
+        self.assertTrue(result.corridor_expanded)
+        self.assertEqual(result.effective_corridor_miles, 10)
+        self.assertEqual(len(result.candidates), 2)
+        self.assertAlmostEqual(float(result.fuel.exact_cost), 31.6)
+        self.assertEqual(result.cost_comparison_savings, D("58.40"))
+        self.assertTrue(result.cost_comparison_accepted)
+        self.assertEqual(len(router.requests), 3)
+
+    def test_cheaper_wider_corridor_rejected_when_road_access_is_infeasible(self):
+        candidates = [offer(400, 3), replace(offer(450, 1), offset_miles=8)]
+        result, router = self.plan(candidates, [road(800), road(400, 400), road(501, 315)],
+                                   max_corridor_miles=10)
+        self.assertEqual(result.fuel.exact_cost, D(90))
+        self.assertFalse(result.cost_comparison_accepted)
+        self.assertEqual(result.cost_comparison_error, "no_feasible_fuel_plan")
+        self.assertEqual(len(router.requests), 3)
+
+    def test_no_optional_call_when_wider_corridor_cannot_lower_cost(self):
+        candidates = [offer(400, 3), replace(offer(450, 4), offset_miles=8)]
+        result, router = self.plan(candidates, [road(800), road(400, 400)],
+                                   max_corridor_miles=10)
+        self.assertFalse(result.cost_comparison_attempted)
+        self.assertEqual(len(router.requests), 2)
 
     def test_short_trip_skips_station_projection(self):
         router = FakeRouter([road(400)])

@@ -6,6 +6,8 @@ and response representation without pretending to execute a DRF endpoint.
 from dataclasses import asdict
 from decimal import Decimal
 from .domain.optimizer import money
+from .domain.comparison import fill_at_each_stop
+from .domain.errors import PlanningError
 from .domain.types import meters_to_miles, RouteInput, Station
 from .domain.planning import Itinerary
 
@@ -13,6 +15,28 @@ from .domain.planning import Itinerary
 def station_identifiers(station: Station) -> dict[str, str | None]:
     return {"station_id": station.id,
             "opis_id": None if station.estimated_price_source else station.id}
+
+
+def purchase_comparison(spec: RouteInput, itinerary: Itinerary, spent: Decimal) -> dict | None:
+    # Optional explanations must not discard a successfully verified plan.
+    try:
+        baseline = fill_at_each_stop(itinerary.fuel, itinerary.actual_offers, spec.initial_gallons)
+    except PlanningError:
+        return None
+    baseline_spent = sum((Decimal(money(p.exact_cost)) for p in baseline.purchases), Decimal(0))
+    estimated = any(p.offer.station.estimated_price_source
+                    for p in (*itinerary.fuel.purchases, *baseline.purchases))
+    return {
+        "baseline": "fill_at_each_visited_station",
+        "definition": "Top up at every visited station, capped at fuel needed to finish with the same arrival fuel.",
+        "same_road_itinerary": True,
+        "same_initial_and_final_fuel": True,
+        "baseline_money_spent_usd": money(baseline_spent),
+        "optimized_money_spent_usd": money(spent),
+        "savings_usd": money(baseline_spent - spent),
+        "includes_estimated_prices": bool(estimated),
+        "scope": "Purchase schedule on this itinerary only; excludes alternative roads, time and wear costs. Totals sum per-purchase cent rounding.",
+    }
 
 
 def format_itinerary(spec: RouteInput, itinerary: Itinerary, status: dict, metrics: dict) -> dict:
@@ -26,6 +50,7 @@ def format_itinerary(spec: RouteInput, itinerary: Itinerary, status: dict, metri
         initial_cost = Decimal(0)
     fuel_stops = []
     includes_estimates = any(p.offer.station.estimated_price_source for p in final_fuel.purchases)
+    comparison = purchase_comparison(spec, itinerary, spent)
     for number, purchase in enumerate(final_fuel.purchases, 1):
         o, s = purchase.offer, purchase.offer.station
         fuel_stops.append({
@@ -47,6 +72,8 @@ def format_itinerary(spec: RouteInput, itinerary: Itinerary, status: dict, metri
         "The 500-mile range assumes constant 10 mpg and no reserve. Check current conditions before driving.",
         "Feasibility uses OSRM road-snapped waypoints; pump access beyond those points is not modeled.",
     ]
+    if comparison is None:
+        warnings.append("The optional purchase comparison is unavailable; the verified route and fuel purchases are retained.")
     if status["unlocated_stations"]:
         warnings.append(f'{status["unlocated_stations"]} source stations lack coordinates and were excluded; geographic coverage is incomplete.')
     if includes_estimates:
@@ -56,7 +83,7 @@ def format_itinerary(spec: RouteInput, itinerary: Itinerary, status: dict, metri
     if initial_used and spec.initial_price is None:
         warnings.append("Initial fuel is treated as already paid for. Total money spent includes only purchases on this trip; supply an initial fuel price to value all consumed fuel.")
     if itinerary.corridor_expanded:
-        warnings.append(f"The candidate search expanded locally to {itinerary.effective_corridor_miles:g} miles during planning or road-verification repair.")
+        warnings.append(f"The candidate search expanded locally to {itinerary.effective_corridor_miles:g} miles during planning, cost comparison or road-verification repair.")
     if itinerary.cost_comparison_error:
         warnings.append("The optional cheaper-itinerary comparison failed; the previously road-verified feasible plan is retained.")
     if itinerary.repair_reason == "no_road_route":
@@ -114,6 +141,7 @@ def format_itinerary(spec: RouteInput, itinerary: Itinerary, status: dict, metri
             "cost_comparison_error": itinerary.cost_comparison_error,
             "cost_comparison_savings_usd": money(itinerary.cost_comparison_savings),
         },
+        "purchase_comparison": comparison,
         "dataset": status, "warnings": warnings,
         "attribution": attribution,
         "metrics": metrics,
