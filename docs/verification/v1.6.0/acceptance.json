@@ -1,0 +1,318 @@
+{
+  "release": "1.6.0",
+  "status": "passed",
+  "submission_ready": true,
+  "checked_at_utc": "2026-12-15T17:54:30.950694+00:00",
+  "core_tests": 1389,
+  "subtests": 518,
+  "django_integration_tests": 88,
+  "located_csv_stations": 1686,
+  "total_csv_stations": 6626,
+  "added_operator_stations": 195,
+  "separate_estimated_stations": 5155,
+  "coverage_percent": 25.45,
+  "cases": [
+    {
+      "case": "west",
+      "request": {
+        "start": "Los Angeles, CA",
+        "finish": "Oklahoma City, OK",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "first_http_ms": 4115.741,
+      "repeat_http_ms": 49.798,
+      "first_planning_ms": 4087.13,
+      "repeat_planning_ms": 20.59,
+      "first_routing_network_calls": 3,
+      "repeat_routing_network_calls": 0,
+      "first_itinerary_cache_hit": false,
+      "repeat_itinerary_cache_hit": true,
+      "fuel_stops": 7,
+      "purchases_usd": "269.60",
+      "includes_estimated_prices": false
+    },
+    {
+      "case": "midwest",
+      "request": {
+        "start": "New York, NY",
+        "finish": "Chicago, IL",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "first_http_ms": 4313.623,
+      "repeat_http_ms": 49.968,
+      "first_planning_ms": 4285.23,
+      "repeat_planning_ms": 21.35,
+      "first_routing_network_calls": 3,
+      "repeat_routing_network_calls": 0,
+      "first_itinerary_cache_hit": false,
+      "repeat_itinerary_cache_hit": true,
+      "fuel_stops": 2,
+      "purchases_usd": "96.40",
+      "includes_estimated_prices": false
+    },
+    {
+      "case": "north",
+      "request": {
+        "start": "Seattle, WA",
+        "finish": "Denver, CO",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "first_http_ms": 6867.727,
+      "repeat_http_ms": 55.77,
+      "first_planning_ms": 6835.98,
+      "repeat_planning_ms": 23.61,
+      "first_routing_network_calls": 3,
+      "repeat_routing_network_calls": 0,
+      "first_itinerary_cache_hit": false,
+      "repeat_itinerary_cache_hit": true,
+      "fuel_stops": 7,
+      "purchases_usd": "279.10",
+      "includes_estimated_prices": false
+    },
+    {
+      "case": "southeast",
+      "request": {
+        "start": "Miami, FL",
+        "finish": "Atlanta, GA",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "first_http_ms": 3865.837,
+      "repeat_http_ms": 28.902,
+      "first_planning_ms": 3847.94,
+      "repeat_planning_ms": 11.85,
+      "first_routing_network_calls": 3,
+      "repeat_routing_network_calls": 0,
+      "first_itinerary_cache_hit": false,
+      "repeat_itinerary_cache_hit": true,
+      "fuel_stops": 3,
+      "purchases_usd": "54.75",
+      "includes_estimated_prices": false
+    },
+    {
+      "case": "central",
+      "request": {
+        "start": "Dallas, TX",
+        "finish": "Minneapolis, MN",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "first_http_ms": 3422.571,
+      "repeat_http_ms": 45.538,
+      "first_planning_ms": 3396.85,
+      "repeat_planning_ms": 18.35,
+      "first_routing_network_calls": 3,
+      "repeat_routing_network_calls": 0,
+      "first_itinerary_cache_hit": false,
+      "repeat_itinerary_cache_hit": true,
+      "fuel_stops": 3,
+      "purchases_usd": "131.66",
+      "includes_estimated_prices": false
+    },
+    {
+      "case": "east",
+      "request": {
+        "start": "Boston, MA",
+        "finish": "Richmond, VA",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "first_http_ms": 7275.895,
+      "repeat_http_ms": 51.947,
+      "first_planning_ms": 7246.66,
+      "repeat_planning_ms": 22.88,
+      "first_routing_network_calls": 3,
+      "repeat_routing_network_calls": 0,
+      "first_itinerary_cache_hit": false,
+      "repeat_itinerary_cache_hit": true,
+      "fuel_stops": 1,
+      "purchases_usd": "16.39",
+      "includes_estimated_prices": false
+    },
+    {
+      "case": "zero",
+      "request": {
+        "start": "Los Angeles, CA",
+        "finish": "San Diego, CA",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "first_http_ms": 1114.343,
+      "repeat_http_ms": 15.663,
+      "first_planning_ms": 1103.64,
+      "repeat_planning_ms": 6.72,
+      "first_routing_network_calls": 1,
+      "repeat_routing_network_calls": 0,
+      "first_itinerary_cache_hit": false,
+      "repeat_itinerary_cache_hit": true,
+      "fuel_stops": 0,
+      "purchases_usd": "0.00",
+      "includes_estimated_prices": false
+    },
+    {
+      "case": "fallback",
+      "request": {
+        "start": "Los Angeles, CA",
+        "finish": "Portland, OR",
+        "initial_fuel_gallons": 50,
+        "initial_fuel_price_usd_per_gallon": "3.50"
+      },
+      "first_http_ms": 4856.6,
+      "repeat_http_ms": 47.164,
+      "first_planning_ms": 4829.85,
+      "repeat_planning_ms": 20.09,
+      "first_routing_network_calls": 3,
+      "repeat_routing_network_calls": 0,
+      "first_itinerary_cache_hit": false,
+      "repeat_itinerary_cache_hit": true,
+      "fuel_stops": 3,
+      "purchases_usd": "273.73",
+      "includes_estimated_prices": true
+    }
+  ],
+  "live_browser_checks": [
+    {
+      "case": "live-browser",
+      "status": "passed",
+      "checked_at": "2026-12-15T17:55:26.730955+00:00",
+      "synthetic": false,
+      "live_tiles_verified": true,
+      "loaded_tiles": 18,
+      "route_overlay_verified": true,
+      "django_html_verified": true,
+      "estimated_price_labels_verified": false,
+      "scope": "Rendered saved real-data response and loaded tiles; not global optimality or pump-access safety.",
+      "javascript_errors": []
+    },
+    {
+      "case": "live-browser-midwest",
+      "status": "passed",
+      "checked_at": "2026-12-15T17:55:27.884582+00:00",
+      "synthetic": false,
+      "live_tiles_verified": true,
+      "loaded_tiles": 10,
+      "route_overlay_verified": true,
+      "django_html_verified": true,
+      "estimated_price_labels_verified": false,
+      "scope": "Rendered saved real-data response and loaded tiles; not global optimality or pump-access safety.",
+      "javascript_errors": []
+    },
+    {
+      "case": "live-browser-zero",
+      "status": "passed",
+      "checked_at": "2026-12-15T17:55:28.953438+00:00",
+      "synthetic": false,
+      "live_tiles_verified": true,
+      "loaded_tiles": 5,
+      "route_overlay_verified": true,
+      "django_html_verified": true,
+      "estimated_price_labels_verified": false,
+      "scope": "Rendered saved real-data response and loaded tiles; not global optimality or pump-access safety.",
+      "javascript_errors": []
+    },
+    {
+      "case": "live-browser-fallback",
+      "status": "passed",
+      "checked_at": "2026-12-15T17:55:29.955263+00:00",
+      "synthetic": false,
+      "live_tiles_verified": true,
+      "loaded_tiles": 10,
+      "route_overlay_verified": true,
+      "django_html_verified": true,
+      "estimated_price_labels_verified": true,
+      "scope": "Rendered saved real-data response and loaded tiles; not global optimality or pump-access safety.",
+      "javascript_errors": []
+    }
+  ],
+  "steps": [
+    {
+      "name": "lint",
+      "status": "passed",
+      "elapsed_seconds": 0.037
+    },
+    {
+      "name": "framework",
+      "status": "passed",
+      "elapsed_seconds": 9.467
+    },
+    {
+      "name": "framework-browser",
+      "status": "passed",
+      "elapsed_seconds": 3.3
+    },
+    {
+      "name": "real-data",
+      "status": "passed",
+      "elapsed_seconds": 4.946
+    },
+    {
+      "name": "real-startup",
+      "status": "passed"
+    },
+    {
+      "name": "live-west",
+      "status": "passed",
+      "elapsed_seconds": 4.322
+    },
+    {
+      "name": "live-midwest",
+      "status": "passed",
+      "elapsed_seconds": 4.515
+    },
+    {
+      "name": "live-north",
+      "status": "passed",
+      "elapsed_seconds": 7.119
+    },
+    {
+      "name": "live-southeast",
+      "status": "passed",
+      "elapsed_seconds": 4.014
+    },
+    {
+      "name": "live-central",
+      "status": "passed",
+      "elapsed_seconds": 3.61
+    },
+    {
+      "name": "live-east",
+      "status": "passed",
+      "elapsed_seconds": 7.488
+    },
+    {
+      "name": "live-zero",
+      "status": "passed",
+      "elapsed_seconds": 1.231
+    },
+    {
+      "name": "live-fallback",
+      "status": "passed",
+      "elapsed_seconds": 5.04
+    },
+    {
+      "name": "live-browser",
+      "status": "passed",
+      "elapsed_seconds": 1.146
+    },
+    {
+      "name": "live-browser-midwest",
+      "status": "passed",
+      "elapsed_seconds": 1.074
+    },
+    {
+      "name": "live-browser-zero",
+      "status": "passed",
+      "elapsed_seconds": 1.005
+    },
+    {
+      "name": "live-browser-fallback",
+      "status": "passed",
+      "elapsed_seconds": 1.008
+    }
+  ],
+  "scope": "Fresh real-data Django runtime and public OSRM, followed by actual completed-itinerary cache hits. Timings are single-run observations, not a controlled comparison to previous releases.",
+  "review": "Sol independently verified operator provenance/replay and reviewed cache key, TTL, immutable fallback snapshot, request identity and failure handling."
+}

@@ -1,5 +1,6 @@
 """Read the bundled station locations and published regional price estimates."""
 import csv
+import io
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from functools import lru_cache
@@ -12,12 +13,25 @@ from planner.domain.prices import US_STATES
 from planner.domain.types import Station
 
 
+def read_estimated_stations(path: Path, *, contents: bytes | None = None) -> tuple[Station, ...]:
+    if contents is not None:
+        return _parse_estimated_stations(contents)
+    try:
+        contents = path.read_bytes()
+    except FileNotFoundError:
+        return ()
+    except OSError as exc:
+        raise PlanningError("estimated_station_data_invalid",
+                           "The bundled regional-price station data could not be loaded.", 503) from exc
+    return _parse_estimated_stations(contents)
+
+
 @lru_cache(maxsize=2)
-def read_estimated_stations(path: Path) -> tuple[Station, ...]:
+def _parse_estimated_stations(contents: bytes) -> tuple[Station, ...]:
     stations = []
     seen = set()
     try:
-        with path.open(encoding="utf-8-sig", newline="") as handle:
+        with io.StringIO(contents.decode("utf-8-sig"), newline="") as handle:
             for row in csv.DictReader(handle):
                 station_id = row["station_id"].strip()
                 lat, lon = float(row["latitude"]), float(row["longitude"])
@@ -37,8 +51,6 @@ def read_estimated_stations(path: Path) -> tuple[Station, ...]:
                 stations.append(Station(
                     station_id, row["name"].strip() or "Fuel station", row["address"].strip(),
                     row["city"].strip(), state, price, lat, lon, source, price_source, price_date))
-    except FileNotFoundError:
-        return ()
     except (OSError, KeyError, ValueError, TypeError, AttributeError, InvalidOperation, csv.Error) as exc:
         raise PlanningError("estimated_station_data_invalid",
                             "The bundled regional-price station data could not be loaded.", 503) from exc

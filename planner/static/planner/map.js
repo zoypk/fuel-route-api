@@ -28,7 +28,7 @@
   text("full-cost", plan.fuel.total_fuel_consumption_cost_usd === null ? "Starting fuel price not supplied" : `${estimated ? "Estimated" : "All consumed fuel:"} $${plan.fuel.total_fuel_consumption_cost_usd}`);
   text("coverage", `${plan.dataset.located_stations.toLocaleString()} of ${plan.dataset.stations.toLocaleString()} source stations have coordinates (${plan.dataset.coverage_percent}%). This is not a nationwide coverage guarantee.`);
   if (plan.attribution) text("attribution", plan.attribution.join(" · "));
-  text("metrics", `${plan.metrics.routing_network_calls} routing call(s) · ${plan.metrics.routing_cache_hits} cache hit(s) · ${plan.metrics.geocoding_network_calls} geocoding calls. Browser map assets and tiles are additional.`);
+  text("metrics", `${plan.metrics.routing_network_calls} routing call(s) · ${plan.metrics.routing_cache_hits} routing cache hit(s) · ${plan.metrics.geocoding_network_calls} geocoding calls.${plan.metrics.itinerary_cache_hit ? " Completed itinerary cache hit." : ""} Browser map assets and tiles are additional.`);
   if (synthetic) {
     text("route-kicker", "SYNTHETIC DEMONSTRATION · NOT FOR NAVIGATION");
     const banner = document.getElementById("demo-banner");

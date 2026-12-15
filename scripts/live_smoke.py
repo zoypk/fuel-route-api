@@ -61,10 +61,16 @@ def main():
                 if args.expect_zero_stops:
                     assert result["fuel_stops"] == [], "A zero-purchase route returned fuel stops."
                 report[label+"_routing_network_calls"] = result["metrics"]["routing_network_calls"]
+                report[label+"_itinerary_cache_hit"] = result["metrics"]["itinerary_cache_hit"]
+                report[label+"_planning_ms"] = result["metrics"]["planning_ms"]
                 results.append(result)
             if args.require_cold:
                 assert report["first_routing_network_calls"] > 0, "Expected a fresh route lookup."
             assert results[1]["metrics"]["routing_network_calls"] == 0
+            assert results[1]["metrics"]["itinerary_cache_hit"]
+            assert results[0]["id"] != results[1]["id"]
+            assert results[0]["request_id"] != results[1]["request_id"]
+            assert results[0]["expires_at"] != results[1]["expires_at"]
             assert results[0]["fuel"] == results[1]["fuel"]
             result = results[0]
             saved = client.get(result["result_url"])
