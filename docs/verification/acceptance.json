@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "submission_ready": true,
+  "created_at": "2026-12-15T14:20:14.728442+00:00",
+  "coverage_policy_percent": 0,
+  "configured_router": "https://router.project-osrm.org",
+  "steps": [
+    {
+      "name": "lint",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.085
+    },
+    {
+      "name": "framework",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 15.786
+    },
+    {
+      "name": "framework-browser",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 6.379
+    },
+    {
+      "name": "real-data",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 37.165
+    },
+    {
+      "name": "real-startup",
+      "status": "passed"
+    },
+    {
+      "name": "live-west",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 3.554
+    },
+    {
+      "name": "live-midwest",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 3.369
+    },
+    {
+      "name": "live-north",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 3.588
+    },
+    {
+      "name": "live-southeast",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 2.94
+    },
+    {
+      "name": "live-central",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 3.739
+    },
+    {
+      "name": "live-east",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 3.516
+    },
+    {
+      "name": "live-zero",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 1.191
+    },
+    {
+      "name": "live-fallback",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 4.24
+    },
+    {
+      "name": "live-browser",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 1.259
+    },
+    {
+      "name": "live-browser-midwest",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 1.216
+    },
+    {
+      "name": "live-browser-zero",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 1.498
+    },
+    {
+      "name": "live-browser-fallback",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 1.362
+    }
+  ]
+}

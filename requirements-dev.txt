@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8.3,<10
+ruff>=0.9,<1
+# Independent linear-program optimality oracle; never imported by production.
+scipy>=1.15,<2

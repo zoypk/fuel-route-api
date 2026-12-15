@@ -1,0 +1,21 @@
+<section class="sw-card stop-panel" data-slot="card" aria-labelledby="purchases-title">
+  <div class="sw-card-header table-title" data-slot="card-header">
+    <h2 data-slot="card-title" id="purchases-title">Your fuel purchases</h2>
+    <span id="full-cost" class="muted small"></span>
+  </div>
+  <div class="table-scroll" data-slot="table-container" role="region" aria-label="Fuel purchases table" tabindex="0">
+    <table data-slot="table" role="table">
+      <caption class="sr-only">Selected stations, route mileage, price per gallon, quantity to purchase and cost.</caption>
+      <thead data-slot="table-header" role="rowgroup">
+        <tr data-slot="table-row" role="row">
+          <th role="columnheader" scope="col">Stop / location</th>
+          <th role="columnheader" scope="col">Route mile</th>
+          <th role="columnheader" scope="col">Price / gallon</th>
+          <th role="columnheader" scope="col">Buy gallons</th>
+          <th role="columnheader" scope="col">Cost</th>
+        </tr>
+      </thead>
+      <tbody data-slot="table-body" id="stop-rows" role="rowgroup"></tbody>
+    </table>
+  </div>
+</section>

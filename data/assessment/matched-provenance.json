@@ -1,0 +1,84 @@
+{
+  "source_prices_sha256": "c704371f141ded9c54df6c32d488a0ba2ceb589f88c936c967daa5330e0cd241",
+  "boundary_file_sha256": "49d7c437a2250d59a5c56f03e6ef700c96d7873fd7c552cd873ecbef84402de6",
+  "operator_coordinates_sha256": "64f32fb1e0b7943b58a24c4c3c5b08463a8900e7865408304d91e488402e61f2",
+  "inputs_in_precedence_order": [
+    {
+      "name": "missing-priced.csv",
+      "sha256": "2adb5c41a882ecfa1089c3680ccdf368b40c0eef6101f0f044498fad92d68a52"
+    },
+    {
+      "name": "government-coordinates.csv",
+      "sha256": "8efb4b78cfa46100be36423444bb20458c141aa8593f13ab6527185cc3b4e776"
+    }
+  ],
+  "cross_source_max_separation_miles": 0.25,
+  "station_counts": {
+    "matched": 1484,
+    "operator": 7,
+    "total_in_price_csv": 6626
+  },
+  "located_stations_by_state": {
+    "AL": 31,
+    "AR": 24,
+    "AZ": 11,
+    "CA": 2,
+    "CO": 14,
+    "CT": 1,
+    "DE": 3,
+    "FL": 66,
+    "GA": 62,
+    "IA": 83,
+    "ID": 10,
+    "IL": 64,
+    "IN": 55,
+    "KS": 26,
+    "KY": 32,
+    "LA": 2,
+    "MA": 1,
+    "MD": 4,
+    "ME": 1,
+    "MI": 23,
+    "MN": 71,
+    "MO": 45,
+    "MS": 40,
+    "MT": 1,
+    "NC": 86,
+    "ND": 9,
+    "NE": 22,
+    "NH": 1,
+    "NJ": 6,
+    "NM": 17,
+    "NV": 13,
+    "NY": 10,
+    "OH": 64,
+    "OK": 50,
+    "OR": 8,
+    "PA": 59,
+    "RI": 1,
+    "SC": 56,
+    "SD": 6,
+    "TN": 50,
+    "TX": 134,
+    "UT": 24,
+    "VA": 50,
+    "VT": 1,
+    "WA": 6,
+    "WI": 131,
+    "WV": 7,
+    "WY": 8
+  },
+  "priced_states_missing_coordinates": [],
+  "matched_stations_by_method": {
+    "atp_brand_store_city_state": 8,
+    "atp_distinctive_branch_city_state": 1,
+    "atp_operator_address_corroborated": 2,
+    "doe_brand_store_city_state": 64,
+    "epa_brand_store_city_state": 1370,
+    "epa_distinctive_name_city_state": 39
+  },
+  "excluded": {
+    "kept_existing_operator_location": 4
+  },
+  "matched_coordinates_sha256": "0316a7f05a75f6b5d7d549911bcb148cf53ae90740780e41b3e7fc6dca693ecd"
+}

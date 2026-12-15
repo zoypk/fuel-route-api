@@ -1,0 +1,83 @@
+{
+  "scope": "Response compression regression, existing saved route; no new routing requests",
+  "baseline": {
+    "api": {
+      "identity": {
+        "content_encoding": "identity",
+        "median_bytes": 295756,
+        "median_http_ms": 187.4,
+        "requests": 4
+      },
+      "gzip": {
+        "content_encoding": "identity",
+        "median_bytes": 295756,
+        "median_http_ms": 180.6,
+        "requests": 4
+      },
+      "same_decoded_body": true,
+      "decoded_sha256": "9acd4a9ba34c5d1c4724005f5cac13e1bbc68405567cfde770a614ab3acc24b9"
+    },
+    "map": {
+      "identity": {
+        "content_encoding": "identity",
+        "median_bytes": 325298,
+        "median_http_ms": 195.2,
+        "requests": 4
+      },
+      "gzip": {
+        "content_encoding": "identity",
+        "median_bytes": 325298,
+        "median_http_ms": 191.8,
+        "requests": 4
+      },
+      "same_decoded_body": true,
+      "decoded_sha256": "c7562768ca08a2ed898f07661c41badf4768c5a1ad0d07846d8a52d6f12927b6"
+    }
+  },
+  "with_gzip_negotiation": {
+    "api": {
+      "identity": {
+        "content_encoding": "identity",
+        "median_bytes": 295756,
+        "median_http_ms": 176.1,
+        "requests": 4
+      },
+      "gzip": {
+        "content_encoding": "gzip",
+        "median_bytes": 90404,
+        "median_http_ms": 116.6,
+        "requests": 4
+      },
+      "same_decoded_body": true,
+      "decoded_sha256": "9acd4a9ba34c5d1c4724005f5cac13e1bbc68405567cfde770a614ab3acc24b9"
+    },
+    "map": {
+      "identity": {
+        "content_encoding": "identity",
+        "median_bytes": 325298,
+        "median_http_ms": 189.0,
+        "requests": 4
+      },
+      "gzip": {
+        "content_encoding": "gzip",
+        "median_bytes": 93667,
+        "median_http_ms": 134.8,
+        "requests": 4
+      },
+      "same_decoded_body": true,
+      "decoded_sha256": "c7562768ca08a2ed898f07661c41badf4768c5a1ad0d07846d8a52d6f12927b6"
+    }
+  },
+  "framework_checks": {
+    "lint": "passed",
+    "framework": "passed",
+    "framework-browser": "passed"
+  },
+  "django_integration_tests": 72,
+  "live_map": {
+    "status": "passed",
+    "live_tiles_verified": true,
+    "estimated_price_labels_verified": true
+  },
+  "explicit_gzip_refusal_verified": true
+}

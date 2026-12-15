@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "mode": "real Django/DRF over localhost; SYNTHETIC routing/data",
+  "framework_executed": true,
+  "live_public_routing": false,
+  "concurrent_cold_requests": 4,
+  "total_upstream_http_calls": 2,
+  "cold_concurrent_http_ms": [
+    128.009,
+    235.959,
+    247.758,
+    140.257
+  ],
+  "warm_requests": 10,
+  "warm_http_median_ms": 39.968,
+  "warm_http_p95_ms": 49.236,
+  "p95_method": "nearest-rank; n=10, therefore maximum",
+  "warm_upstream_calls": 0,
+  "map_url": "http://127.0.0.1:39057/maps/f68ec242-af85-49d0-83ca-b8c3630ec2d3/",
+  "browser_rendering_verified": true
+}

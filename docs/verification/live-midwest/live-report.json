@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-12-15T14:21:19.604748+00:00",
+  "routing_network_activity_observed": true,
+  "browser_rendering_verified": false,
+  "first_http_ms": 2920.217,
+  "first_http_status": 201,
+  "first_includes_estimated_prices": false,
+  "first_routing_network_calls": 3,
+  "repeat_http_ms": 166.448,
+  "repeat_http_status": 201,
+  "repeat_includes_estimated_prices": false,
+  "repeat_routing_network_calls": 0,
+  "request": {
+    "start": "New York, NY",
+    "finish": "Chicago, IL",
+    "initial_fuel_gallons": 50,
+    "initial_fuel_price_usd_per_gallon": "3.50"
+  },
+  "map_url": "http://127.0.0.1:29208/maps/051acac0-d8c0-4784-b71a-a37d0239a4df/",
+  "road_ledger_verified": true,
+  "framework_http_verified": true,
+  "cold_cache_confirmed": true,
+  "note": "Endpoint verification covers the fuel ledger, routing calls, and saved HTML. Tile rendering and provider identity are checked separately."
+}

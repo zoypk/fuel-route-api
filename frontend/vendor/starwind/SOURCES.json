@@ -1,0 +1,28 @@
+{
+  "reviewed_date": "2026-12-15",
+  "upstream_repository": "https://github.com/starwind-ui/starwind-ui",
+  "upstream_revision": "main as inspected on 2026-12-15; not represented as a commit-pinned checkout",
+  "license": "MIT",
+  "license_file": "frontend/vendor/starwind/LICENSE",
+  "upstream_notices": "frontend/vendor/starwind/ATTRIBUTION.md",
+  "adaptation": "Django template port of published Card/Form and Table compositions. Project-authored CSS and navigation, not an installed Astro/React runtime or a Starwind Pro block.",
+  "blocks": [
+    {
+      "source": "https://starwind.dev/docs/components/card.md",
+      "local": "planner/templates/planner/blocks/route_form.html",
+      "changes": "Project fields, native details, Django demo condition, local CSS and submit handler"
+    },
+    {
+      "source": "https://starwind.dev/docs/components/table.md",
+      "local": "planner/templates/planner/blocks/fuel_table.html",
+      "changes": "Fuel purchase columns, accessible horizontal scrolling and production JS rendering"
+    }
+  ],
+  "not_copied": [
+    "Starwind Pro blocks",
+    "Astryx templates",
+    "Third-party application business logic",
+    "Third-party station databases"
+  ],
+  "runtime_dependencies_added": []
+}

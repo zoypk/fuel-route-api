@@ -1,0 +1,74 @@
+{
+  "live_desktop_and_mobile": {
+    "desktop-planner": {
+      "title": "Plan your route and fuel stops",
+      "overflow": false,
+      "sidebarBuildBadge": false,
+      "attributionCollapsed": false,
+      "mapCredit": null,
+      "routeStopCount": 0,
+      "overlayWidth": null,
+      "overlayHeight": null,
+      "overlayPaths": 0,
+      "longestPath": 0,
+      "attributionIconWidth": null,
+      "visibleStopValues": 0
+    },
+    "desktop-results": {
+      "title": "Oklahoma City, OK \u2192 Los Angeles, CA",
+      "overflow": false,
+      "sidebarBuildBadge": false,
+      "attributionCollapsed": true,
+      "mapCredit": " Leaflet | \u00a9 OpenStreetMap contributors",
+      "routeStopCount": 6,
+      "overlayWidth": 1031,
+      "overlayHeight": 502,
+      "overlayPaths": 9,
+      "longestPath": 526.219970703125,
+      "attributionIconWidth": 12,
+      "visibleStopValues": 4
+    },
+    "mobile-planner": {
+      "title": "Plan your route and fuel stops",
+      "overflow": false,
+      "sidebarBuildBadge": false,
+      "attributionCollapsed": false,
+      "mapCredit": null,
+      "routeStopCount": 0,
+      "overlayWidth": null,
+      "overlayHeight": null,
+      "overlayPaths": 0,
+      "longestPath": 0,
+      "attributionIconWidth": null,
+      "visibleStopValues": 0
+    },
+    "mobile-results": {
+      "title": "Oklahoma City, OK \u2192 Los Angeles, CA",
+      "overflow": false,
+      "sidebarBuildBadge": false,
+      "attributionCollapsed": true,
+      "mapCredit": " Leaflet | \u00a9 OpenStreetMap contributors",
+      "routeStopCount": 6,
+      "overlayWidth": 418,
+      "overlayHeight": 430,
+      "overlayPaths": 9,
+      "longestPath": 261.06500244140625,
+      "attributionIconWidth": 12,
+      "visibleStopValues": 4
+    }
+  },
+  "keyboard_stop_popup_verified": true,
+  "sources_expansion_verified": true,
+  "live_estimated_case": {
+    "status": "passed",
+    "live_tiles_verified": true,
+    "route_overlay_verified": true,
+    "estimated_price_labels_verified": true,
+    "javascript_errors": []
+  },
+  "framework_checks": {
+    "lint": "passed",
+    "framework": "passed",
+    "framework-browser": "passed"
+  }
+}

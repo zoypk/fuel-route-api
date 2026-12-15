@@ -1,0 +1,20 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your route · FuelRoute</title><link rel="stylesheet" href="{% static 'planner/app.css' %}"></head>
+<body>{% include "planner/blocks/navigation.html" %}<div class="workspace"><header class="topbar"><div class="breadcrumb">Route planner <span>/</span> <strong>Trip overview</strong></div><a class="sw-button outline-button small-button" href="/">New route <span aria-hidden="true">↗</span></a></header><div id="demo-banner" class="demo-banner" role="note" hidden></div>
+<main class="results" id="main-content"><section class="result-heading"><span class="kicker" id="route-kicker">YOUR ROAD-VERIFIED ITINERARY</span><h1 id="route-title">Your route</h1><p id="cost-explainer" class="muted"></p></section>
+<section class="metric-grid" aria-label="Route summary"><div class="sw-card featured-metric" data-slot="card"><span id="spending-label">Purchases this trip</span><strong id="spend">—</strong><small>New fuel spending</small></div><div class="sw-card" data-slot="card"><span id="consumption-label">Cost of all fuel used</span><strong id="consumption-cost">—</strong><small>Includes starting fuel value</small></div><div class="sw-card" data-slot="card"><span>Driving distance</span><strong id="distance">—</strong><small>Verified itinerary</small></div><div class="sw-card" data-slot="card"><span>Fuel stops</span><strong id="stops">—</strong><small>Planned purchases</small></div><div class="sw-card" data-slot="card"><span>Fuel consumed</span><strong id="consumed">—</strong><small>At 10 miles per gallon</small></div></section>
+<section class="sw-card map-card" data-slot="card" aria-labelledby="map-title"><div class="map-heading"><h2 id="map-title">Route map</h2><span class="sw-badge">500-mile tank range</span></div><div id="map" aria-label="Map showing route and refueling stops"></div><div class="legend"><span><i class="legend-dot legend-start" aria-hidden="true"></i> Start</span><span><i class="legend-dot legend-stop" aria-hidden="true"></i> Fuel stops</span><span><i class="legend-dot legend-finish" aria-hidden="true"></i> Finish</span><a id="json-link">Route JSON ↗</a></div></section>
+{% include "planner/blocks/fuel_table.html" %}
+<section class="notes sw-card" data-slot="card">
+  <h2>Know before you go</h2>
+  <p id="coverage"></p>
+  <details><summary>Assumptions and data limitations</summary><div id="warnings"></div></details>
+  <details>
+    <summary>Sources and attribution</summary>
+    <p class="data-attribution" id="attribution">Routing: OSRM · Road and station data © OpenStreetMap contributors (ODbL) · City lookup: GeoNames · Boundaries: US Census Bureau</p>
+    <p id="metrics" class="muted small"></p>
+  </details>
+</section>
+</main>{% include "planner/ui/footer.html" %}</div>
+{{ plan|json_script:"plan-data" }}{{ tile_config|json_script:"tile-config" }}
+<script src="{% static 'planner/map.js' %}" defer></script></body></html>

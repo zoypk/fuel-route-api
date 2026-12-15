@@ -1,0 +1,16 @@
+<section class="sw-card route-card" data-slot="card" aria-labelledby="form-title">
+  <div class="sw-card-header" data-slot="card-header"><h2 data-slot="card-title" id="form-title">Trip details</h2><p data-slot="card-description">Enter your start, destination and starting fuel.</p></div>
+  <form id="route-form">
+    <div class="sw-card-content" data-slot="card-content">
+      <div class="journey-inputs"><div class="field"><label for="start"><span class="location-dot" aria-hidden="true"></span>Starting location</label><input data-slot="input" id="start" name="start" value="{% if demo_mode %}Demo Origin, TX{% else %}Los Angeles, CA{% endif %}" placeholder="City, ST" required maxlength="250" autocomplete="off" aria-describedby="location-help"></div>
+      <button class="swap-button" id="swap-locations" type="button" aria-label="Swap start and finish locations" title="Swap start and finish">⇅</button>
+      <div class="field"><label for="finish"><span class="location-dot destination" aria-hidden="true"></span>Destination</label><input data-slot="input" id="finish" name="finish" value="{% if demo_mode %}Demo Destination, TX{% else %}Oklahoma City, OK{% endif %}" placeholder="City, ST" required maxlength="250" autocomplete="off" aria-describedby="location-help"></div></div>
+      <p class="field-hint" id="location-help">Use a city and two-letter state, such as Phoenix, AZ.</p>
+      <div class="form-divider"></div><div class="form-grid"><div class="field"><label for="initial">Starting fuel</label><div class="input-unit"><input data-slot="input" id="initial" name="initial" type="number" min="0" max="50" step="0.1" value="50" required><span>gal</span></div></div>
+      <div class="field"><label for="initial-price">Starting fuel price <span class="optional">optional</span></label><div class="input-unit"><input data-slot="input" id="initial-price" name="initial-price" type="number" min="0" max="100" step="0.001" value="3.50" aria-describedby="fuel-help"><span>$/gal</span></div></div></div>
+      <p class="field-hint" id="fuel-help">Starting fuel is prepaid. Its price lets us also show the value of all fuel consumed, separate from new purchases.</p>
+      <details class="advanced"><summary>Search preferences</summary><div class="form-grid"><div class="field"><label for="corridor">Initial corridor · miles</label><input id="corridor" type="number" min="0.25" max="10" step="0.25" value="3" required></div><div class="field"><label for="max-corridor">Maximum corridor · miles</label><input id="max-corridor" type="number" min="0.25" max="10" step="0.25" value="10" required></div></div><p class="field-hint">Widen the station search only when needed. Road distances are checked before accepting the plan.</p></details>
+    </div>
+    <div class="sw-card-footer" data-slot="card-footer"><button class="sw-button primary-button" data-slot="button" id="submit" type="submit"><span>Find fuel stops</span><span aria-hidden="true">→</span></button><p id="status" role="status" aria-live="polite" tabindex="-1"></p></div>
+  </form>
+</section>

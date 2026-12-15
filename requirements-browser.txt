@@ -1,0 +1,3 @@
+-r requirements-dev.txt
+# Optional frontend acceptance runner; not a production dependency.
+playwright>=1.49,<2

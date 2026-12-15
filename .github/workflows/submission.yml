@@ -1,0 +1,42 @@
+name: explicit-live-submission-gate
+# External data and routing are opt-in, not run on every PR.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-submission
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      DATA_DIR: ${{ github.workspace }}/var/live-data
+      APP_USER_AGENT: FuelRouteAssessment/1.4 (explicit one-time assessment verification)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: python -m pip install -r requirements-browser.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Restore resumable state extracts, never synthetic fixture caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            var/live-data/osm
+            var/live-data/downloads
+          key: real-geography-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: real-geography-${{ runner.os }}-
+      - name: Full explicit gate
+        run: python scripts/submission_gate.py --live --download --output var/submission-gate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-submission-evidence
+          path: |
+            var/submission-gate/
+            var/test-evidence/
+          retention-days: 14

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "checked_at": "2026-12-15T14:21:42.178883+00:00",
+  "synthetic": false,
+  "live_tiles_verified": true,
+  "loaded_tiles": 18,
+  "map_url": "http://127.0.0.1:29208/maps/c141e380-1023-4b98-a0d5-c6d90d523b69/",
+  "django_html_verified": true,
+  "estimated_price_labels_verified": false,
+  "scope": "Rendered saved real-data response and loaded tiles; not global optimality or pump-access safety.",
+  "javascript_errors": []
+}

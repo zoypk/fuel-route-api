@@ -1,0 +1,48 @@
+name: assessment-acceptance
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff check .
+      - run: sh scripts/check.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: framework-evidence-python-${{ matrix.python-version }}
+          path: var/test-evidence/
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-browser.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/domain_demo.py --output var/browser-evidence/static
+      - run: python scripts/browser_check.py --preview var/browser-evidence/static/preview --output var/browser-evidence/static/browser
+      - run: python scripts/frontend_check.py --preview var/browser-evidence/static/preview --output var/browser-evidence/static/browser
+      - run: python scripts/demo.py --smoke --browser --port 0 --router-port 0 --evidence-dir var/browser-evidence/framework
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-and-framework-browser-evidence
+          path: var/browser-evidence/
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t fuel-route-assessment .
+      - run: docker run --rm --entrypoint python fuel-route-assessment scripts/demo.py --smoke --port 0 --router-port 0
