@@ -5,6 +5,8 @@ stops on US road trips. It uses a 50-gallon tank and 10 mpg, giving a 500-mile
 maximum range. The route response includes road geometry, an interactive map,
 ordered fuel purchases, routing call counts, and total spending.
 
+[Open the live demo](https://pavill.tail0a0343.ts.net:11443/) — access requires membership in the hosting Tailscale tailnet. For review without tailnet access, run locally using the instructions below.
+
 ## Run locally
 
 Python 3.12 or newer is required. Create a virtual environment and activate it.
